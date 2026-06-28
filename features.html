@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Features - Panic Alert System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('') no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      color: white;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    header {
+      background-color: #b2b9a8;
+      color: #374231;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    nav a {
+      color: #374231;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .features-container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .feature {
+      background-color: rgba(255, 255, 255, 0.1);
+      width: 220px;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      transition: transform 0.3s ease, background-color 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .feature img {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 15px;
+    }
+
+    .feature h3 {
+      margin: 10px 0 8px;
+      font-size: 18px;
+    }
+
+    .feature p {
+      font-size: 14px;
+      color: #e0e0e0;
+      line-height: 1.5;
+    }
+
+    .footer {
+      background-color: #b2b9a8;
+      color: #374231;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">HS</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <h1>Key Features</h1>
+
+  <div class="features-container">
+<!-- One-Tap Emergency -->
+<div class="feature">
+  <img src="alert.jpg">
+  <h3>One-Tap Emergency</h3>
+  <p>This feature allows you to send an instant distress alert with just one tap of a panic button. It’s quick and reliable, ensuring immediate help when you’re in danger or distress.</p>
+</div>
+
+<!-- Voice Activation -->
+<div class="feature">
+  <img src="microphone.jpg">
+  <h3>Voice Activation</h3>
+  <p>Use a specific voice command to trigger the emergency alert system. Ideal for hands-free situations, it enhances safety when you can’t physically reach your device.</p>
+</div>
+   <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="GPS">
+      <h3>GPS Location Tracking</h3>
+      <p>Automatically detects and sends your live location to emergency services and trusted contacts, helping them find you quickly and accurately during a crisis.</p>
+    </div>
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="SMS">
+      <h3>Instant SMS Alert</h3>
+      <p>Sends an urgent SMS to your emergency contacts with your current location and a request for help, ensuring someone knows you’re in danger even without a call.</p>
+    </div>
+    <div class="feature">
+      <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png" alt="Google Login">
+      <h3>Secure Google Login</h3>
+      <p>Safely log in using your Google account. This ensures security, convenience, and quick access without having to remember additional passwords.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Contact: support@screamanalysis.com | Emergency: 911
+  </div>
+
+</body>
+</html>

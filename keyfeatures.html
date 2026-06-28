@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Human Scream Detection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("https://t3.ftcdn.net/jpg/07/21/57/96/360_F_721579671_jZZ2t12Sixbtwyu6uJKGomNGVn2PE96t.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    header {
+      background-color: #b2b9a8;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 24px;
+      color: #374231;
+    }
+
+    nav a {
+      color: #374231;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #6d7863;
+      text-decoration: underline;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      margin: 30px auto;
+      max-width: 900px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .tagline-heading {
+      font-size: 24px;
+      font-weight: 700;
+      font-style: italic;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .buttons button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .buttons button:hover {
+      opacity: 0.85;
+      transform: scale(1.05);
+    }
+
+    .login-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .panic-btn {
+      background-color: #ff5733;
+      color: white;
+      font-size: 20px;
+      padding: 20px 36px;
+      box-shadow: 0 0 15px rgba(255, 87, 51, 0.7);
+      font-weight: 700;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 87, 51, 0.7); }
+      70% { box-shadow: 0 0 0 20px rgba(255, 87, 51, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 87, 51, 0); }
+    }
+
+    .voice-btn {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .shortcut {
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .features-section {
+      margin-top: 40px;
+    }
+
+    .features-section h3 {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .feature-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+      min-width: 180px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .feature:hover {
+      transform: scale(1.05);
+    }
+
+    .feature i {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .feature .fa-bolt { color: #ffd54f; }
+    .feature .fa-microphone { color: #81d4fa; }
+    .feature .fa-map-marker-alt { color: #ef9a9a; }
+    .feature .fa-comment-dots { color: #a5d6a7; }
+    .feature .fa-google { color: #ce93d8; }
+
+    .footer {
+      background-color: #b2b9a8;
+      color: #374231;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 50px;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      color: white;
+      z-index: 999;
+      padding: 60px 20px;
+      box-sizing: border-box;
+      transition: right 0.5s ease;
+    }
+
+    .popup.show {
+      right: 0;
+    }
+
+    .popup-content {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #222;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      animation: slideIn 0.5s ease forwards;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+
+    .popup img {
+      max-width: 100px;
+      margin-bottom: 15px;
+    }
+
+    .popup h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .popup p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .popup button {
+      background-color: #ff5733;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media screen and (max-width: 768px) {
+      h1 { font-size: 28px; }
+      .buttons { flex-direction: column; }
+      .feature-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">HS</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Human Scream Detection & Analysis</h1>
+    <div class="tagline-heading"><b><i>HEAR THE UNHEARD</i></b></div>
+
+    <div class="buttons">
+      <a href="login.html"><button class="login-btn">Login with Google</button></a>
+      <button class="panic-btn">Panic Button</button>
+      <button class="voice-btn">Enable Voice Activation</button>
+    </div>
+
+    <div class="shortcut">Add to Home screen for quick help</div>
+
+    <div class="features-section">
+      <h3>Key Features</h3>
+      <div class="features">
+        <div class="feature-row">
+          <div class="feature" onclick="showPopup(0)">
+            <i class="fas fa-bolt"></i>
+            <div>One-Tap Emergency</div>
+          </div>
+          <div class="feature" onclick="showPopup(1)">
+            <i class="fas fa-microphone"></i>
+            <div>Voice Activation</div>
+          </div>
+          <div class="feature" onclick="showPopup(2)">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>GPS Activation</div>
+          </div>
+        </div>
+        <div class="feature-row" style="gap: 140px;">
+          <div class="feature" onclick="showPopup(3)">
+            <i class="fas fa-comment-dots"></i>
+            <div>Instant SMS Alert</div>
+          </div>
+          <div class="feature" onclick="showPopup(4)">
+            <i class="fab fa-google"></i>
+            <div>Secure Google Login</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Modal -->
+  <div class="popup" id="popup">
+    <div class="popup-content" id="popup-content">
+      <img src="" id="popup-img" alt="Icon"/>
+      <h2 id="popup-title">Feature Title</h2>
+      <p id="popup-desc">Feature Description</p>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="tagline">Your safety, just one tap away.</div>
+    Contact: support@screamanalysis.com | Emergency: 911<br/>
+    <a href="#">Terms of Use</a> | <a href="#">Privacy Policy</a>
+  </div>
+
+  <script>
+    const featureData = [
+      {
+        title: "One-Tap Emergency",
+        desc: "Send immediate help alerts with a single tap. Quick and effective response for critical situations.",
+        img: "https://cdn-icons-png.flaticon.com/512/833/833472.png"
+      },
+      {
+        title: "Voice Activation",
+        desc: "Activate emergency mode using your voice when physical access is not possible.",
+        img: "https://cdn-icons-png.flaticon.com/512/864/864685.png"
+      },
+      {
+        title: "GPS Activation",
+        desc: "Automatically shares your real-time location with nearby authorities or guardians.",
+        img: "https://cdn-icons-png.flaticon.com/512/684/684908.png"
+      },
+      {
+        title: "Instant SMS Alert",
+        desc: "Sends SMS alerts to emergency contacts immediately when activated.",
+        img: "https://cdn-icons-png.flaticon.com/512/561/561127.png"
+      },
+      {
+        title: "Secure Google Login",
+        desc: "Authenticate safely and securely using your Google account with one click.",
+        img: "https://cdn-icons-png.flaticon.com/512/2702/2702602.png"
+      }
+    ];
+
+    function showPopup(index) {
+      const data = featureData[index];
+      document.getElementById("popup-title").textContent = data.title;
+      document.getElementById("popup-desc").textContent = data.desc;
+      document.getElementById("popup-img").src = data.img;
+      document.getElementById("popup").classList.add("show");
+    }
+
+    function closePopup() {
+      document.getElementById("popup").classList.remove("show");
+    }
+  </script>
+</body>
+</html>

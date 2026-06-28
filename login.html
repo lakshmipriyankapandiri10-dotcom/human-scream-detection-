@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login - PANIC ALERT</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: url('chandu back ground image.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+    .container {
+      margin-top: 50px;
+      background: white;
+      padding: 30px;
+      display: inline-block;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input, button {
+      margin: 10px 0;
+      padding: 10px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .email-btn { background-color: #ff4d4d; }     /* Red */
+    .google-btn { background-color: #4285F4; }    /* Blue */
+    .otp-btn { background-color: #FFA500; }       /* Orange */
+    .verify-btn { background-color: #4CAF50; }    /* Green */
+    .guest-btn { background-color: #333; }        /* Black */
+    #logoutBtn, #loginSuccess {
+      display: none;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="loginContainer">
+    <h2>HS - Panic Alert</h2>
+    <p>Login to access emergency features</p>
+
+    <input type="text" id="email" placeholder="Email"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button class="email-btn" onclick="emailLogin()">Login</button><br>
+
+    <button class="google-btn" onclick="googleLogin()">Google Sign-In</button><br><hr>
+
+    <input type="text" id="phone" placeholder="Phone Number"><br>
+    <button class="otp-btn" onclick="sendOTP()">Send OTP</button><br>
+    <input type="text" id="otp" placeholder="Enter OTP"><br>
+    <button class="verify-btn" onclick="verifyOTP()">Verify & Login</button><br><hr>
+
+    <button class="guest-btn" onclick="guestLogin()">Emergency Guest Access</button><br><br>
+
+    <a href="home.html">Back to Home</a>
+  </div>
+
+  <div id="loginSuccess">
+    <h3>Logged in successfully!</h3>
+    <button id="logoutBtn" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    function emailLogin() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      if (email && password) {
+        showSuccess();
+      } else {
+        alert("Please enter email and password.");
+      }
+    }
+
+    function googleLogin() {
+      alert("Simulated Google login success!");
+      showSuccess();
+    }
+
+    function sendOTP() {
+      const phone = document.getElementById("phone").value;
+      if (phone) {
+        alert("Simulated: OTP sent to " + phone);
+      } else {
+        alert("Enter phone number first.");
+      }
+    }
+
+    function verifyOTP() {
+      const otp = document.getElementById("otp").value;
+      if (otp === "1234") {
+        showSuccess();
+      } else {
+        alert("Invalid OTP. Use '1234' for demo.");
+      }
+    }
+
+    function guestLogin() {
+      alert("Logged in as guest.");
+      showSuccess();
+    }
+
+    function showSuccess() {
+      document.getElementById("loginContainer").style.display = "none";
+      document.getElementById("loginSuccess").style.display = "block";
+      document.getElementById("logoutBtn").style.display = "inline-block";
+    }
+
+    function logout() {
+      document.getElementById("loginContainer").style.display = "block";
+      document.getElementById("loginSuccess").style.display = "none";
+
+      // Clear inputs
+      document.getElementById("email").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("phone").value = "";
+      document.getElementById("otp").value = "";
+    }
+  </script>
+</body>
+</html>

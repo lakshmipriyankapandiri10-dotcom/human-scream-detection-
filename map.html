@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Human Scream Detection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("chandu back ground image.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    header {
+      background-color: #b2b9a8;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 24px;
+      color: #374231;
+    }
+
+    nav a {
+      color: #374231;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #6d7863;
+      text-decoration: underline;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      margin: 30px auto;
+      max-width: 900px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      flex: 1;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .tagline-heading {
+      font-size: 24px;
+      font-weight: 700;
+      font-style: italic;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .buttons button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .login-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .panic-btn {
+      background-color: #ff5733;
+      color: white;
+      font-size: 20px;
+      padding: 20px 36px;
+      font-weight: 700;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 87, 51, 0.7); }
+      70% { box-shadow: 0 0 0 20px rgba(255, 87, 51, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 87, 51, 0); }
+    }
+
+    .voice-btn {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .shortcut {
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .features-section {
+      margin-top: 40px;
+    }
+
+    .features-section h3 {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .feature-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      background-color: rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.1);
+      min-width: 180px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .feature:hover {
+      transform: scale(1.05);
+    }
+
+    .feature i {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .feature .fa-bolt { color: #ffd54f; }
+    .feature .fa-microphone { color: #81d4fa; }
+    .feature .fa-map-marker-alt { color: #ef9a9a; }
+    .feature .fa-comment-dots { color: #a5d6a7; }
+    .feature .fa-google { color: #ce93d8; }
+
+    .footer {
+      background-color: #b2b9a8;
+      color: #374231;
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    .footer a {
+      color: #374231;
+      text-decoration: none;
+      margin: 0 8px;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1001;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-content {
+      background-color: rgba(255,255,255,0.1);
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .modal-close {
+      color: #fff;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      margin-right: -10px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #ff6b6b;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .modal button {
+      width: 100%;
+      padding: 12px;
+      background-color: #00b894;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .modal button:hover {
+      background-color: #019875;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">HS</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="features.html">Features</a>
+      <a href="contact.html">Contact</a>
+      <a href="javascript:void(0);" class="login-btn">Login</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1>Human Scream Detection & Analysis</h1>
+    <div class="tagline-heading"><b><i>HEAR THE UNHEARD</i></b></div>
+
+    <div class="buttons">
+      <button class="login-btn">Login with Google</button>
+      <button class="panic-btn">Panic Button</button>
+      <button class="voice-btn">Enable Voice Activation</button>
+    </div>
+
+    <div class="shortcut">Add to Home screen for quick help</div>
+  </div>
+
+  <!-- LOGIN MODAL -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeLoginModal()">&times;</span>
+      <h2>User Login</h2>
+      <form id="loginForm">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
+      <button class="google-btn" onclick="handleGoogleLogin()">Login with Google</button>
+      <div id="feedback" class="feedback"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><b>Your safety, our priority.</b></p>
+    <p>
+      <a href="contact.html">Contact</a> |
+      <a href="Terms.html">Terms of Use</a> |
+      <a href="Privacy.html">Privacy Policy</a>
+    </p>
+  </div>
+
+  <script>
+    // Modal functionality
+    const loginBtn = document.querySelectorAll('.login-btn')[0]; // First .login-btn in nav
+    const loginModal = document.getElementById('loginModal');
+    loginBtn.addEventListener('click', () => {
+      loginModal.style.display = "block";
+    });
+
+    function closeLoginModal() {
+      loginModal.style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target == loginModal) {
+        loginModal.style.display = "none";
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const feedback = document.getElementById('feedback');
+      feedback.textContent = "🔐 Logging in...";
+      setTimeout(() => {
+        feedback.textContent = "✅ Login successful!";
+      }, 2000);
+    });
+
+    function handleGoogleLogin() {
+      alert("Google login will be connected via Firebase here.");
+    }
+
+    // Panic Button - Open Google Maps with current location
+    const panicBtn = document.querySelector('.panic-btn');
+    panicBtn.addEventListener('click', () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition((position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+          window.open(mapsUrl, '_blank');
+        }, (error) => {
+          alert("Unable to access location. Please enable location permissions.");
+        });
+      } else {
+        alert("Geolocation is not supported by your browser.");
+      }
+    });
+  </script>
+</body>
+</html>
